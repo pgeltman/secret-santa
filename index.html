@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Home Page</title>
+        <title>Secret Santa Finder</title>
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
@@ -11,9 +11,12 @@
             <h1>Secret Santa</h1>
         </header>
         <main>
-            <p>What is your name?</p>
+            
             <form>
+                <p>What is your name?</p>
                 <input type="text" name="name" required>
+                <p>What is your code?</p>
+                <input type="text" name="magicCode" required>
                 <button type="button" onclick="showReceiver()">Submit</button>
             </form>
         </main>
@@ -42,16 +45,26 @@
                 const nameInput = document.querySelector('input[name="name"]');
                 const name = nameInput.value.trim();
 
-                console.log(configData);
-                const member = name;
+                const magicCodeInput = document.querySelector('input[name="magicCode"]');
+                const magicCode = parseInt(magicCodeInput.value.trim(),10);
+
+                const member = configData.family.find(m => m.name.toLowerCase() === name.toLowerCase());
 
                 console.log("member: ", member);
 
-                if (name) {
-                    alert(`Hello, ${name}!`);
+                if (member) {
+
+                    if (magicCode !== 123) {
+                        alert(`${name}, that is not your magic code. Please try again.`);
+                        return;
+                    } else {
+                        alert(`${name}, you should give your gift to ${member.receiver}.`)
+                    }
+
                 } else {
-                    alert("Please enter your name.");
+                    alert(`I don't know who you are ${name}.`);
                 }
+
             }
         </script>
     </body>
