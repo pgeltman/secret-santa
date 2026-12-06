@@ -11,7 +11,34 @@
             <h1>Secret Santa</h1>
         </header>
         <main>
-            <p>Welcome to the Secret Santa app!</p>
+            <p>What is your name?</p>
+            <form>
+                <input type="text" name="name" required>
+                <button onclick="revealName()">Submit</button>
+            </form>
         </main>
+
+        <script>
+
+            //load the family members from the JSON file
+            fetch('https://pgeltman.github.io/secret-santa/gift_assignments.json')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Data:', data);
+                })
+                .catch(error => {
+                    console.error('Error loading family members:', error);
+                });
+
+            function revealName() {
+                const nameInput = document.querySelector('input[name="name"]');
+                const name = nameInput.value.trim();
+                if (name) {
+                    alert(`Hello, ${name}!`);
+                } else {
+                    alert("Please enter your name.");
+                }
+            }
+        </script>
     </body>
 </html>

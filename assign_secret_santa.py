@@ -6,9 +6,8 @@ import base64
 
 
 class FamilyMember:
-    def __init__(self, name: str, gender: str):
+    def __init__(self, name: str):
         self.name = name
-        self.gender = gender
         self.receiver = None
 
     def to_dict(self):
@@ -29,8 +28,8 @@ class FamilyGroup:
             print(f"🚫 {person1} and {person2} are forbidden to exchange gifts")
         return is_forbidden
 
-    def add_member(self, member):
-        self.members.append(member)
+    def add_member(self, member_name: str):
+        self.members.append(FamilyMember(member_name))
 
     def assign_gifts(self, attempt=1):
         self_gifted = False
@@ -90,8 +89,7 @@ def main():
 
     for member in family_config.get('family_members', []):
         name = member.get('name') if SHOW_NAMES else encode_name(member.get('name'))
-        gender = member.get('gender')
-        family.add_member(FamilyMember(name, gender))
+        family.add_member(name)
 
     family.forbidden_pairs = family_config.get('forbidden_pairs', [])
     family.assign_gifts()
