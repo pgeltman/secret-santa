@@ -1,0 +1,15 @@
+{
+    "family_members": [
+        { "name": "Jeff", "gender": "boy" },
+        { "name": "Peggy", "gender": "girl" },
+        { "name": "Phil", "gender": "boy" },
+        { "name": "Mallory", "gender": "girl" },
+        { "name": "Danielle", "gender": "girl" }
+    ],
+    "rules": {
+        "forbidden_pairs": [
+            ["Jeff", "Peggy"],
+            ["Phil", "Mallory"]
+        ]
+    }
+}
