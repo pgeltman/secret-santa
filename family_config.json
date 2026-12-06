@@ -6,10 +6,8 @@
         { "name": "Mallory", "gender": "girl" },
         { "name": "Danielle", "gender": "girl" }
     ],
-    "rules": {
-        "forbidden_pairs": [
-            ["Jeff", "Peggy"],
-            ["Phil", "Mallory"]
-        ]
-    }
+    "forbidden_pairs": [
+        ["Jeff", "Peggy"],
+        ["Phil", "Mallory"]
+    ] 
 }

@@ -14,25 +14,39 @@
             <p>What is your name?</p>
             <form>
                 <input type="text" name="name" required>
-                <button onclick="revealName()">Submit</button>
+                <button type="button" onclick="showReceiver()">Submit</button>
             </form>
         </main>
 
         <script>
 
+            let configData = null;
+
             //load the family members from the JSON file
             fetch('https://pgeltman.github.io/secret-santa/gift_assignments.json')
                 .then(response => response.json())
                 .then(data => {
-                    console.log('Data:', data);
+                    configData = data
+                    
                 })
                 .catch(error => {
-                    console.error('Error loading family members:', error);
+                    console.error('Error loading data', error);
                 });
 
-            function revealName() {
+            function showReceiver() {
+                if (configData === null) {
+                    alert("Data is still loading. Please try again in a moment.");
+                    return;
+                }
+
                 const nameInput = document.querySelector('input[name="name"]');
                 const name = nameInput.value.trim();
+
+                console.log(configData);
+                const member = name;
+
+                console.log("member: ", member);
+
                 if (name) {
                     alert(`Hello, ${name}!`);
                 } else {

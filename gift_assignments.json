@@ -1,22 +1,31 @@
-[
-    {
-        "giver": "SmVmZg==",
-        "receiver": "RGFuaWVsbGU="
-    },
-    {
-        "giver": "UGVnZ3k=",
-        "receiver": "TWFsbG9yeQ=="
-    },
-    {
-        "giver": "UGhpbA==",
-        "receiver": "UGVnZ3k="
-    },
-    {
-        "giver": "TWFsbG9yeQ==",
-        "receiver": "SmVmZg=="
-    },
-    {
-        "giver": "RGFuaWVsbGU=",
-        "receiver": "UGhpbA=="
-    }
-]
+{
+    "date": "2026-12-06 02:30:08 PM",
+    "encoded": false,
+    "family": [
+        {
+            "name": "Jeff",
+            "magic_code": null,
+            "receiver": "Mallory"
+        },
+        {
+            "name": "Peggy",
+            "magic_code": null,
+            "receiver": "Danielle"
+        },
+        {
+            "name": "Phil",
+            "magic_code": null,
+            "receiver": "Jeff"
+        },
+        {
+            "name": "Mallory",
+            "magic_code": null,
+            "receiver": "Peggy"
+        },
+        {
+            "name": "Danielle",
+            "magic_code": null,
+            "receiver": "Phil"
+        }
+    ]
+}
