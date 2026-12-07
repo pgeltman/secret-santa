@@ -17,6 +17,7 @@
                 <input type="text" name="name" required>
                 <p>What is your code?</p>
                 <input type="text" name="magicCode" required>
+                <br><br>
                 <button type="button" onclick="showReceiver()">Submit</button>
             </form>
         </main>
@@ -36,6 +37,20 @@
                     console.error('Error loading data', error);
                 });
 
+            function decodePhrase(phrase) {
+
+                if (!configData.encoded){
+                    return phrase
+                }
+
+                try {
+                    return atob(phrase);
+                } catch (e) {
+                    console.error('Error decoding base64 string', e);
+                    return null;
+                }
+            }
+
             function showReceiver() {
                 if (configData === null) {
                     alert("Data is still loading. Please try again in a moment.");
@@ -48,17 +63,14 @@
                 const magicCodeInput = document.querySelector('input[name="magicCode"]');
                 const magicCode = parseInt(magicCodeInput.value.trim(),10);
 
-                const member = configData.family.find(m => m.name.toLowerCase() === name.toLowerCase());
-
-                console.log("member: ", member);
+                const member = configData.family.find(m => decodePhrase(m.name).toLowerCase() === name.toLowerCase());
 
                 if (member) {
-
-                    if (magicCode !== 123) {
+                    if (magicCode !== decodePhrase(member.magicCode)) {
                         alert(`${name}, that is not your magic code. Please try again.`);
                         return;
                     } else {
-                        alert(`${name}, you should give your gift to ${member.receiver}.`)
+                        alert(`${name}, you should give your gift to ${decodePhrase(member.receiver)}.`)
                     }
 
                 } else {

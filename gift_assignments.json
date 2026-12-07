@@ -1,31 +1,31 @@
 {
-    "date": "2026-12-06 02:30:08 PM",
-    "encoded": false,
+    "date": "2026-12-06 04:16:34 PM",
+    "encoded": true,
     "family": [
         {
-            "name": "Jeff",
-            "magic_code": null,
-            "receiver": "Mallory"
+            "name": "SmVmZg==",
+            "magic_code": 165,
+            "receiver": "UGVnZ3k="
         },
         {
-            "name": "Peggy",
-            "magic_code": null,
-            "receiver": "Danielle"
+            "name": "UGVnZ3k=",
+            "magic_code": 861,
+            "receiver": "SmVmZg=="
         },
         {
-            "name": "Phil",
-            "magic_code": null,
-            "receiver": "Jeff"
+            "name": "UGhpbA==",
+            "magic_code": 116,
+            "receiver": "TWFsbG9yeQ=="
         },
         {
-            "name": "Mallory",
-            "magic_code": null,
-            "receiver": "Peggy"
+            "name": "TWFsbG9yeQ==",
+            "magic_code": 419,
+            "receiver": "RGFuaWVsbGU="
         },
         {
-            "name": "Danielle",
-            "magic_code": null,
-            "receiver": "Phil"
+            "name": "RGFuaWVsbGU=",
+            "magic_code": 973,
+            "receiver": "UGhpbA=="
         }
     ]
 }

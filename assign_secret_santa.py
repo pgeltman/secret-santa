@@ -4,12 +4,12 @@ import json
 import base64
 import datetime
 
-
+ENCODE_NAMES = True
 
 class FamilyMember:
     def __init__(self, name: str):
         self.name = name
-        self.magic_code = None
+        self.magic_code = random.randint(100, 999)
         self.receiver = None
 
     def to_dict(self):
@@ -73,33 +73,31 @@ class FamilyGroup:
             members.append(member.to_dict())
         return members
 
+def decode_name(encoded_name):
+    return base64.b64decode(encoded_name.encode()).decode('utf-8') if ENCODE_NAMES else encoded_name
 
 def encode_name(name):
-    return base64.b64encode(name.encode()).decode('utf-8')
+    return base64.b64encode(name.encode()).decode('utf-8') if ENCODE_NAMES else name
 
 
 
 def main():
 
-    # TODO:
-    # Python Side:
-    #   1. Enrich the output for 
-    #       - magic code
-    #       - last refreshed timestamp
-    #   2. Implement magic code
-    # Javascript Size
-    #   1. Add the extra box that asks for confirmation they are that perrson
-    #   2. Do the base64 decoding part with magic code to validate and then reveal the names
-
     family = FamilyGroup()
+    family_codes_output = []
 
     # pull json from group_config.json
     with open('family_config.json', 'r') as f:
         family_config = json.load(f)
 
     for member in family_config.get('family_members', []):
-        name = encode_name(member.get('name')) if ENCODE_NAMES else member.get('name')
+        input_name = member.get('name')
+        name = encode_name(input_name)
         family.add_member(name)
+        family_codes_output.append({
+            'name': input_name,
+            'magic_code': family.get_member(name).magic_code
+        })
 
     family.forbidden_pairs = family_config.get('forbidden_pairs', [])
 
@@ -118,8 +116,11 @@ def main():
     with open('gift_assignments.json', 'w') as f:
         json.dump(output, f, indent=4)
 
+    with open('family_codes.json', 'w') as f:
+        json.dump(family_codes_output, f, indent=4)
+
 
 
 if __name__ == "__main__":
-    ENCODE_NAMES = False
+
     main()
