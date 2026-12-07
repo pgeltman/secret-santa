@@ -11,7 +11,7 @@
             <h1>Secret Santa</h1>
         </header>
         <main>
-            
+            <p> Release notes: decoding is working- magic number should not be decoded/encoded</p>
             <form>
                 <p>What is your name?</p>
                 <input type="text" name="name" required>
@@ -66,7 +66,7 @@
                 const member = configData.family.find(m => decodePhrase(m.name).toLowerCase() === name.toLowerCase());
 
                 if (member) {
-                    if (magicCode !== decodePhrase(member.magicCode)) {
+                    if (magicCode !== member.magicCode) {
                         alert(`${name}, that is not your magic code. Please try again.`);
                         return;
                     } else {
