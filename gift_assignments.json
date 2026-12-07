@@ -1,31 +1,31 @@
 {
-    "date": "2026-12-06 04:16:34 PM",
+    "date": "2026-12-06 04:30:27 PM",
     "encoded": true,
     "family": [
         {
             "name": "SmVmZg==",
-            "magic_code": 165,
-            "receiver": "UGVnZ3k="
+            "magic_code": 603,
+            "receiver": "UGhpbA=="
         },
         {
             "name": "UGVnZ3k=",
-            "magic_code": 861,
-            "receiver": "SmVmZg=="
-        },
-        {
-            "name": "UGhpbA==",
-            "magic_code": 116,
+            "magic_code": 612,
             "receiver": "TWFsbG9yeQ=="
         },
         {
+            "name": "UGhpbA==",
+            "magic_code": 158,
+            "receiver": "UGVnZ3k="
+        },
+        {
             "name": "TWFsbG9yeQ==",
-            "magic_code": 419,
+            "magic_code": 182,
             "receiver": "RGFuaWVsbGU="
         },
         {
             "name": "RGFuaWVsbGU=",
-            "magic_code": 973,
-            "receiver": "UGhpbA=="
+            "magic_code": 765,
+            "receiver": "SmVmZg=="
         }
     ]
 }

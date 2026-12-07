@@ -25,7 +25,7 @@ class FamilyGroup:
         self.forbidden_pairs: list[list[str]] = []
 
     def _check_forbidden_pairs(self, person1, person2):
-        is_forbidden = [person1, person2] in self.forbidden_pairs or [person2, person1] in self.forbidden_pairs
+        is_forbidden = [decode_name(person1), decode_name(person2)] in self.forbidden_pairs or [decode_name(person2), decode_name(person1)] in self.forbidden_pairs
         if is_forbidden:
             print(f"🚫 {person1} and {person2} are forbidden to exchange gifts")
         return is_forbidden

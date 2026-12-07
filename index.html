@@ -61,16 +61,18 @@
                 const name = nameInput.value.trim();
 
                 const magicCodeInput = document.querySelector('input[name="magicCode"]');
-                const magicCode = parseInt(magicCodeInput.value.trim(),10);
+                const magicCode = magicCodeInput.value.trim();
 
                 const member = configData.family.find(m => decodePhrase(m.name).toLowerCase() === name.toLowerCase());
 
                 if (member) {
-                    if (magicCode !== member.magicCode) {
+                    if (magicCode != member.magic_code) {
                         alert(`${name}, that is not your magic code. Please try again.`);
+                        console.log(member);
+                        console.log(`Incorrect magic code for ${name}. Expected: ${member.magic_code}, Received: ${magicCode}`);
                         return;
                     } else {
-                        alert(`${name}, you should give your gift to ${decodePhrase(member.receiver)}.`)
+                        alert(`${decodePhrase(member.name)}, you should give your gift to ${decodePhrase(member.receiver)}.`)
                     }
 
                 } else {
