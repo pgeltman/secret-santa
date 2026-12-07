@@ -11,7 +11,6 @@
             <h1>Secret Santa</h1>
         </header>
         <main>
-            <p> Release notes: decoding is working- magic number should not be decoded/encoded</p>
             <form>
                 <p>What is your name?</p>
                 <input type="text" name="name" required>
@@ -20,6 +19,9 @@
                 <br><br>
                 <button type="button" onclick="showReceiver()">Submit</button>
             </form>
+            <br><br><br>
+            <p>Gifts assigned at:</p>
+            <p id="assignmentTime"></p>
         </main>
 
         <script>
@@ -31,7 +33,7 @@
                 .then(response => response.json())
                 .then(data => {
                     configData = data
-                    
+                    document.getElementById('assignmentTime').textContent = data.date;
                 })
                 .catch(error => {
                     console.error('Error loading data', error);

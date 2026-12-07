@@ -84,7 +84,8 @@ def encode_name(name):
 def main():
 
     family = FamilyGroup()
-    family_codes_output = []
+    family_codes = []
+    run_time = datetime.datetime.now().strftime("%Y-%m-%d %I:%M:%S %p")
 
     # pull json from group_config.json
     with open('family_config.json', 'r') as f:
@@ -94,7 +95,7 @@ def main():
         input_name = member.get('name')
         name = encode_name(input_name)
         family.add_member(name)
-        family_codes_output.append({
+        family_codes.append({
             'name': input_name,
             'magic_code': family.get_member(name).magic_code
         })
@@ -117,9 +118,10 @@ def main():
         json.dump(output, f, indent=4)
 
     with open('family_codes.json', 'w') as f:
-        json.dump(family_codes_output, f, indent=4)
-
-
+        json.dump({
+            "date": run_time,
+            "family": family_codes
+        }, f, indent=4)
 
 if __name__ == "__main__":
 
