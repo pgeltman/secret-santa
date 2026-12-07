@@ -1,0 +1,194 @@
+/* Base Reset & Theme Variables */
+:root {
+    --pine-dark: #143628;
+    --pine-light: #1e4d3b;
+    --santa-red: #d62828;
+    --santa-red-hover: #b51d1d;
+    --gold: #f7b801;
+    --cream: #fffdf9;
+    --text-dark: #2b2d42;
+    --text-muted: #6c757d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, var(--pine-light), var(--pine-dark));
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Main Holiday Card */
+.card {
+    background-color: var(--cream);
+    width: 100%;
+    max-width: 430px;
+    border-radius: 20px;
+    padding: 40px 32px 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    text-align: center;
+}
+
+/* Festive Candy-Cane Top Border */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--santa-red),
+        var(--santa-red) 12px,
+        #ffffff 12px,
+        #ffffff 24px,
+        #2a9d8f 24px,
+        #2a9d8f 36px
+    );
+}
+
+/* Header Styling */
+header .icon {
+    font-size: 2.8rem;
+    margin-bottom: 5px;
+    animation: bounce 2.5s infinite ease-in-out;
+}
+
+header h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3.2rem;
+    color: var(--santa-red);
+    line-height: 1.1;
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.08);
+}
+
+header .subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    margin-bottom: 28px;
+}
+
+/* Form Elements */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--pine-dark);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #e0e4e8;
+    border-radius: 12px;
+    background-color: #f8f9fa;
+    transition: all 0.25s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(247, 184, 1, 0.2);
+}
+
+/* Submit Button */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--santa-red), #b51d1d);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(214, 40, 40, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(214, 40, 40, 0.4);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Assignment Timestamp Footer */
+.timestamp {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px dashed #d3d3d3;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+#assignmentTime {
+    font-weight: 600;
+    color: var(--pine-dark);
+    margin-top: 4px;
+}
+
+/* Gentle Icon Bounce */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* Falling Snow Animation */
+.snowflake {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.5em;
+    position: fixed;
+    top: -10%;
+    z-index: 0;
+    user-select: none;
+    pointer-events: none;
+    animation: snowfall 10s linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 10%; animation-duration: 9s; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 25%; animation-duration: 12s; animation-delay: 2s; font-size: 1.1em; }
+.snowflake:nth-child(3) { left: 45%; animation-duration: 8s; animation-delay: 4s; }
+.snowflake:nth-child(4) { left: 65%; animation-duration: 11s; animation-delay: 1s; font-size: 1.8em; }
+.snowflake:nth-child(5) { left: 80%; animation-duration: 10s; animation-delay: 3s; }
+.snowflake:nth-child(6) { left: 92%; animation-duration: 13s; animation-delay: 5s; font-size: 1.2em; }
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+    }
+}

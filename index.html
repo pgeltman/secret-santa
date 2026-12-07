@@ -3,26 +3,56 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Secret Santa Finder</title>
+        <title>Secret Santa Finder 🎅</title>
         <link rel="stylesheet" href="styles.css">
+        <!-- Festive Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     </head>
     <body>
-        <header>
-            <h1>Secret Santa</h1>
-        </header>
-        <main>
-            <form>
-                <p>What is your name?</p>
-                <input type="text" name="name" required>
-                <p>What is your code?</p>
-                <input type="text" name="magicCode" required>
-                <br><br>
-                <button type="button" onclick="showReceiver()">Submit</button>
-            </form>
-            <br><br><br>
-            <p>Gifts assigned at:</p>
-            <p id="assignmentTime"></p>
-        </main>
+        <div class="snowflakes" aria-hidden="true">
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+        </div>
+
+        <div class="card">
+            <header>
+                <div class="icon">🎅🎁</div>
+                <h1>Secret Santa</h1>
+                <p class="subtitle">Enter your details to unwrap your match!</p>
+            </header>
+
+            <main>
+                <form onsubmit="return false;">
+                    <div class="input-group">
+                        <label for="nameInput">What is your name?</label>
+                        <input type="text" id="nameInput" name="name" placeholder="e.g., Buddy the Elf" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="codeInput">What is your magic code?</label>
+                        <input type="text" id="codeInput" name="magicCode" placeholder="e.g., NORTHPOLE26" required>
+                    </div>
+
+                    <button type="button" onclick="showReceiver()">
+                        ✨ Reveal My Match ✨
+                    </button>
+                </form>
+
+                <!-- Tip: If your script injects the recipient's name into an element, 
+                     you can place that target element right here! -->
+
+                <footer class="timestamp">
+                    <span>🎄 Gifts assigned at:</span>
+                    <p id="assignmentTime">--:--</p>
+                </footer>
+            </main>
+        </div>
 
         <script>
 
